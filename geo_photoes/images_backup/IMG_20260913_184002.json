@@ -1,0 +1,127 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "orange",
+      "score": null,
+      "points": [
+        [
+          1353.8160919540228,
+          685.9999999999997
+        ],
+        [
+          2186.0,
+          685.9999999999997
+        ],
+        [
+          2186.0,
+          1249.2183908045974
+        ],
+        [
+          1353.8160919540228,
+          1249.2183908045974
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "orange",
+      "score": null,
+      "points": [
+        [
+          505.5402298850571,
+          1497.494252873563
+        ],
+        [
+          1634.2758620689651,
+          1497.494252873563
+        ],
+        [
+          1634.2758620689651,
+          2345.7701149425284
+        ],
+        [
+          505.5402298850571,
+          2345.7701149425284
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "green",
+      "score": null,
+      "points": [
+        [
+          2027.3793103448274,
+          1598.6436781609189
+        ],
+        [
+          2717.0344827586205,
+          1598.6436781609189
+        ],
+        [
+          2717.0344827586205,
+          2189.448275862069
+        ],
+        [
+          2027.3793103448274,
+          2189.448275862069
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "green",
+      "score": null,
+      "points": [
+        [
+          703.2413793103445,
+          725.0804597701148
+        ],
+        [
+          1241.1724137931033,
+          725.0804597701148
+        ],
+        [
+          1241.1724137931033,
+          1306.6896551724137
+        ],
+        [
+          703.2413793103445,
+          1306.6896551724137
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "IMG_20260913_184002.jpg",
+  "imageData": null,
+  "imageHeight": 3072,
+  "imageWidth": 3072
+}

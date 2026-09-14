@@ -1,0 +1,99 @@
+{
+  "version": "4.0.0-beta.13",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "label": "orange",
+      "score": null,
+      "points": [
+        [
+          528.5287356321836,
+          1350.3678160919537
+        ],
+        [
+          1631.9770114942526,
+          1350.3678160919537
+        ],
+        [
+          1631.9770114942526,
+          2364.1609195402298
+        ],
+        [
+          528.5287356321836,
+          2364.1609195402298
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "green",
+      "score": null,
+      "points": [
+        [
+          2022.7816091954019,
+          1617.0344827586207
+        ],
+        [
+          2638.8735632183902,
+          1617.0344827586207
+        ],
+        [
+          2638.8735632183902,
+          2092.8965517241377
+        ],
+        [
+          2022.7816091954019,
+          2092.8965517241377
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "label": "blue",
+      "score": null,
+      "points": [
+        [
+          1277.9540229885051,
+          368.758620689655
+        ],
+        [
+          1859.5632183908042,
+          368.758620689655
+        ],
+        [
+          1859.5632183908042,
+          1030.8275862068965
+        ],
+        [
+          1277.9540229885051,
+          1030.8275862068965
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "IMG_20260913_183629.jpg",
+  "imageData": null,
+  "imageHeight": 3072,
+  "imageWidth": 3072,
+  "description": ""
+}
