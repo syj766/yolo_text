@@ -25,3 +25,13 @@ python to_kmodel.py --model best.onnx --dataset ./calib
 - 输入 `NCHW [1,3,H,W]`，`uint8`，`range [0,1]`，`mean/std = 0/1`（不做归一化）
 - 量化会读 `calib/` 取 `100` 张图，**不足 100 张会报 `calibration images not enough`**
 - 输出 = 模型名改名 `.kmodel`（如 `best.onnx` → `best.kmodel`）
+
+## 来源与修改记录（重要）
+- **`to_kmodel.py`**：嘉楠官方 `test_yolov8` 工具包（`https://download.kendryte.com/developer/k230/yolo_files/`），非自写。下载后改过 3 处：
+  1. `--dataset` 默认路径 → `./calib`
+  2. `samples_count` → `100`
+  3. `tensor_dtype_to_np_dtype`（适配新版 onnx API 变动）
+- **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `kendryte/nncase` tag `v2.11.0` 手动下载。
+  **原因**：`pip install nncase-kpu==2.11.0` 在 Windows 装不了（pip 源只有 Linux 包），须下 Windows 专用 whl 后 `pip install <该文件>` 本地安装。
+
+两个来源均为嘉楠官方（kendryte）：官网工具包 + GitHub 发布页。
