@@ -37,6 +37,7 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 
 ## 改动明细与原因（对照官方原版文件，共 4 处代码差异）
 > 已与 2026-03-16 版 `test_yolov8.zip` 的 `detect/to_kmodel.py` 逐行比对核实。
+> 此 4 处差异在第一次尝试跑通中分两阶段完成：**阶段一** dataset + samples，**阶段二** import + dtype（因 onnx 升级报错后补）。
 
 **差异 ① — 新增 import**
 ```diff
