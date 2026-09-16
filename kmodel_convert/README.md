@@ -8,7 +8,7 @@
 | 文件 | 作用 |
 |------|------|
 | `best.onnx` | YOLO 导出的中间模型（输入） |
-| `ptq_0.kmodel` / `ptq_3.kmodel` | 之前量化输出成果 |
+| `ptq_0.kmodel` / `ptq_3.kmodel` | 之前量化输出成果（`--ptq_option 0 / 3`） |
 | `to_kmodel.py` | 转换 + 量化脚本 |
 | `calib/` | 量化校准图片，**需 ≥100 张**，尽量覆盖真实部署场景 |
 
@@ -16,13 +16,17 @@
 ```bash
 python to_kmodel.py --model best.onnx --dataset ./calib
 ```
+常用（本项目经实践确认的部署命令）：
+```bash
+python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_height 320 --ptq_option 3
+```
 可选参数：
 - `--input_width / --input_height`：默认 320，自动向上取整到 32 的倍数，**须与训练输入一致**
-- `--ptq_option`：0~5，默认 0（NoClip + uint8 权重/数据）；1~2 试 int16，3~5 试 Kld 校准
+- `--ptq_option`：0~5，**本项目常用 3（Kld + uint8）**；0（NoClip+uint8）默认。1~2 试 int16
 - `--target`：默认 `k230`
 
 ## 关键点
-- 输入 `NCHW [1,3,H,W]`，`uint8`，`range [0,1]`，`mean/std = 0/1`（不做归一化）
+- 输入 `NCHW [1,3,H,W]`，`uint8`，`range [0,1]`，`mean/std = 0/1`（不做归一化）；`swapRB=False`（RGB 格式，不改）
 - 量化会读 `calib/` 取 `100` 张图，**不足 100 张会报 `calibration images not enough`**
 - 输出 = 模型名改名 `.kmodel`（如 `best.onnx` → `best.kmodel`）
 
@@ -31,7 +35,7 @@ python to_kmodel.py --model best.onnx --dataset ./calib
 - **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `kendryte/nncase` tag `v2.11.0` 手动下载。
   **原因**：`pip install nncase-kpu==2.11.0` 在 Windows 装不了（pip 源只有 Linux 包），须下 Windows 专用 whl 后 `pip install <该文件>` 本地安装。
 
-## 改动明细（对照官方原版，共 3 处）
+## 改动明细与原因（对照官方原版，共 3 处）
 > 已与 2026-03-16 版 `test_yolov8.zip` 的 `detect/to_kmodel.py` 逐行比对核实。
 
 **① `--dataset` 默认路径**
@@ -39,12 +43,14 @@ python to_kmodel.py --model best.onnx --dataset ./calib
 - parser.add_argument("--dataset", type=str, default="../calibration_data", ...)
 + parser.add_argument("--dataset", type=str, default="./calib", ...)
 ```
+- **为什么**：对齐本项目目录结构，把校准图统一放在 `kmodel_convert/calib/`，运行无需再传 `--dataset`。
 
 **② 量化校准图片数量**
 ```diff
 - ptq_options.samples_count = 5
 + ptq_options.samples_count = 100
 ```
+- **为什么**：官方默认 `5` 张是最小演示值；本项目用 100 张让 nncase 统计分析各层激活值分布时更稳，量化误差更小（尤其用 Kld 分位数校准，样本太少易把数值范围估偏）。前提：`calib/` 里需 **≥100 张**有代表性的真实图片。
 
 **③ dtype 映射适配新版 onnx API**
 ```diff
@@ -52,5 +58,6 @@ python to_kmodel.py --model best.onnx --dataset ./calib
 - input_dict['dtype'] = onnx.mapping.TENSOR_TYPE_TO_NP_TYPE[onnx_type.elem_type]
 + input_dict['dtype'] = tensor_dtype_to_np_dtype(onnx_type.elem_type)
 ```
+- **为什么**：官方脚本按 onnx 1.15~1.18 编写，用了 `onnx.mapping`；onnx `1.19.0` 无预警移除了该接口，`pip install onnx` 默认装到 1.22.0 导致脚本崩溃。因 Python 3.13 无法退回旧版 onnx，故改用新接口 `onnx.helper.tensor_dtype_to_np_dtype`。
 
 其余仅为 `import` 顺序、注释的无害重排，功能不变。两处来源均为嘉楠官方（kendryte）：官网工具包 + GitHub 发布页。
