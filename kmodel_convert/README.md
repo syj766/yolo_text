@@ -40,7 +40,7 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 > 此 4 处差异按笔记分**两次修改**完成：
 > - **第一次**：改 `to_kmodel.py` 两处 —— ① 把校准图目录参数 `--dataset` 的默认值 `../calibration_data` 改成 `./calib`（对齐本项目自己的 `calib/` 文件夹）；④ 把量化校准用的图片数量 `samples_count` 从 5 改成 100。
 > - **第二次**：因为装的是最新版 onnx、它的 API 变了，官方脚本原来那句取数据类型的写法报错，于是再改两处 —— ② 文件顶部加一行代码 `from onnx.helper import tensor_dtype_to_np_dtype`；③ 把原来用 `onnx.mapping...` 拿数据类型的旧写法，换成新的 `tensor_dtype_to_np_dtype(...)`。
-> 这两处（②③）当时是把报错信息和 py 文件交给 AI 帮忙定位、再由 AI 该的（笔记原文分开指导：先「问 ai：定位并整理」，再由 AI 改成新 API），不是完全手动手写。
+> - **补充（这次改动是不是交给 AI 的）**：笔记里没有"把报错+py 文件丢给 AI"这类原话；但开头有一条诉求「问 ai：定位并整理 CanMV K230 v1.8（nncase 2.11.0）官方提供的 ONNX→KModel 脚本和命令，然后根据我的 best.onnx（YOLOv8 320×320）改成可以直接运行的版本」，随后逐条粘贴了改后代码，并记下结论「改完后会自动补全」「这个代码会自动补全，挺方便的」。所以确切过程是：由 AI 定位并给出改法，你再把结果落到 to_kmodel.py 并验证。
 
 **差异 ① — 新增 import**
 ```diff
