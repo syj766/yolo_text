@@ -10,7 +10,6 @@ python -m venv yolo_env
 
 # 方式二：让 AI 助手帮忙创建（可一并安装依赖）
 # 提示词示例："在项目根目录为 YOLO 训练创建 Python 虚拟环境 yolo_env，
-#             并把 installers/ 下的离线 whl 安装进去。"
 ```
 
 ## 相关说明
