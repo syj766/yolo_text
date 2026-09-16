@@ -35,29 +35,35 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 - **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `kendryte/nncase` tag `v2.11.0` 手动下载。
   **原因**：`pip install nncase-kpu==2.11.0` 在 Windows 装不了（pip 源只有 Linux 包），须下 Windows 专用 whl 后 `pip install <该文件>` 本地安装。
 
-## 改动明细与原因（对照官方原版，共 3 处）
+## 改动明细与原因（对照官方原版文件，共 4 处代码差异）
 > 已与 2026-03-16 版 `test_yolov8.zip` 的 `detect/to_kmodel.py` 逐行比对核实。
 
-**① `--dataset` 默认路径**
+**差异 ① — 新增 import**
+```diff
+ import onnxsim
+ import onnx
++from onnx.helper import tensor_dtype_to_np_dtype
+```
+
+**差异 ② — dtype 映射适配新版 onnx API**
+```diff
+- input_dict['dtype'] = onnx.mapping.TENSOR_TYPE_TO_NP_TYPE[onnx_type.elem_type]
++ input_dict['dtype'] = tensor_dtype_to_np_dtype(onnx_type.elem_type)
+```
+- **为什么**：官方脚本按 onnx 1.15~1.18 编写，用了 `onnx.mapping`；该接口自 1.14 起弃用、**1.19 正式移除**，`pip install onnx` 默认装到 1.22.0 导致脚本崩溃。因 Python 3.13 无法退回旧版 onnx，故改用新接口 `onnx.helper.tensor_dtype_to_np_dtype`。
+
+**差异 ③ — 默认校准数据集路径**
 ```diff
 - parser.add_argument("--dataset", type=str, default="../calibration_data", ...)
 + parser.add_argument("--dataset", type=str, default="./calib", ...)
 ```
 - **为什么**：对齐本项目目录结构，把校准图统一放在 `kmodel_convert/calib/`，运行无需再传 `--dataset`。
 
-**② 量化校准图片数量**
+**差异 ④ — 量化校准样本数**
 ```diff
 - ptq_options.samples_count = 5
 + ptq_options.samples_count = 100
 ```
 - **为什么**：官方默认 `5` 张是最小演示值；本项目用 100 张让 nncase 统计分析各层激活值分布时更稳，量化误差更小（尤其用 Kld 分位数校准，样本太少易把数值范围估偏）。前提：`calib/` 里需 **≥100 张**有代表性的真实图片。
-
-**③ dtype 映射适配新版 onnx API**
-```diff
-+ from onnx.helper import tensor_dtype_to_np_dtype          # 新增 import
-- input_dict['dtype'] = onnx.mapping.TENSOR_TYPE_TO_NP_TYPE[onnx_type.elem_type]
-+ input_dict['dtype'] = tensor_dtype_to_np_dtype(onnx_type.elem_type)
-```
-- **为什么**：官方脚本按 onnx 1.15~1.18 编写，用了 `onnx.mapping`；onnx `1.19.0` 无预警移除了该接口，`pip install onnx` 默认装到 1.22.0 导致脚本崩溃。因 Python 3.13 无法退回旧版 onnx，故改用新接口 `onnx.helper.tensor_dtype_to_np_dtype`。
 
 其余仅为 `import` 顺序、注释的无害重排，功能不变。两处来源均为嘉楠官方（kendryte）：官网工具包 + GitHub 发布页。
