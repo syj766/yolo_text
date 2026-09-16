@@ -40,6 +40,7 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 > 此 4 处差异按笔记分**两次修改**完成：
 > - **第一次**：改 `to_kmodel.py` 两处 —— ① 把校准图目录参数 `--dataset` 的默认值 `../calibration_data` 改成 `./calib`（对齐本项目自己的 `calib/` 文件夹）；④ 把量化校准用的图片数量 `samples_count` 从 5 改成 100。
 > - **第二次**：因为装的是最新版 onnx、它的 API 变了，官方脚本原来那句取数据类型的写法报错，于是再改两处 —— ② 文件顶部加一行代码 `from onnx.helper import tensor_dtype_to_np_dtype`；③ 把原来用 `onnx.mapping...` 拿数据类型的旧写法，换成新的 `tensor_dtype_to_np_dtype(...)`。
+> 这两处（②③）当时是把报错信息和 py 文件交给 AI 帮忙定位、再由 AI 该的（笔记原文分开指导：先「问 ai：定位并整理」，再由 AI 改成新 API），不是完全手动手写。
 
 **差异 ① — 新增 import**
 ```diff
