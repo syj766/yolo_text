@@ -26,12 +26,31 @@ python to_kmodel.py --model best.onnx --dataset ./calib
 - 量化会读 `calib/` 取 `100` 张图，**不足 100 张会报 `calibration images not enough`**
 - 输出 = 模型名改名 `.kmodel`（如 `best.onnx` → `best.kmodel`）
 
-## 来源与修改记录（重要）
-- **`to_kmodel.py`**：嘉楠官方 `test_yolov8` 工具包（`https://download.kendryte.com/developer/k230/yolo_files/`），非自写。下载后改过 3 处：
-  1. `--dataset` 默认路径 → `./calib`
-  2. `samples_count` → `100`
-  3. `tensor_dtype_to_np_dtype`（适配新版 onnx API 变动）
+## 来源（重要）
+- **`to_kmodel.py`**：嘉楠官方 `test_yolov8` 工具包（`https://download.kendryte.com/developer/k230/yolo_files/`），取自其中 **`detect/to_kmodel.py`**，非自写。
 - **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `kendryte/nncase` tag `v2.11.0` 手动下载。
   **原因**：`pip install nncase-kpu==2.11.0` 在 Windows 装不了（pip 源只有 Linux 包），须下 Windows 专用 whl 后 `pip install <该文件>` 本地安装。
 
-两个来源均为嘉楠官方（kendryte）：官网工具包 + GitHub 发布页。
+## 改动明细（对照官方原版，共 3 处）
+> 已与 2026-03-16 版 `test_yolov8.zip` 的 `detect/to_kmodel.py` 逐行比对核实。
+
+**① `--dataset` 默认路径**
+```diff
+- parser.add_argument("--dataset", type=str, default="../calibration_data", ...)
++ parser.add_argument("--dataset", type=str, default="./calib", ...)
+```
+
+**② 量化校准图片数量**
+```diff
+- ptq_options.samples_count = 5
++ ptq_options.samples_count = 100
+```
+
+**③ dtype 映射适配新版 onnx API**
+```diff
++ from onnx.helper import tensor_dtype_to_np_dtype          # 新增 import
+- input_dict['dtype'] = onnx.mapping.TENSOR_TYPE_TO_NP_TYPE[onnx_type.elem_type]
++ input_dict['dtype'] = tensor_dtype_to_np_dtype(onnx_type.elem_type)
+```
+
+其余仅为 `import` 顺序、注释的无害重排，功能不变。两处来源均为嘉楠官方（kendryte）：官网工具包 + GitHub 发布页。
