@@ -32,7 +32,7 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 
 ## 来源（重要）
 - **`to_kmodel.py`**：嘉楠官方 `test_yolov8` 工具包（`https://download.kendryte.com/developer/k230/yolo_files/`），取自其中 **`detect/to_kmodel.py`**，非自写。
-- **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `kendryte/nncase` tag `v2.11.0` 手动下载。
+- **`nncase_kpu-2.11.0-...win_amd64.whl`**（在根 `installers/`）：GitHub Releases `https://github.com/kendryte/nncase/releases/tag/v2.11.0` 手动下载。
   **原因**：`pip install nncase-kpu==2.11.0` 在 Windows 装不了（pip 源只有 Linux 包），须下 Windows 专用 whl 后 `pip install <该文件>` 本地安装。
 
 ## 改动明细与原因（对照官方原版文件，共 4 处代码差异）
