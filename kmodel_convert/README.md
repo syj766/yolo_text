@@ -37,7 +37,9 @@ python to_kmodel.py --model best.onnx --dataset calib --input_width 320 --input_
 
 ## 改动明细与原因（对照官方原版文件，共 4 处代码差异）
 > 已与 2026-03-16 版 `test_yolov8.zip` 的 `detect/to_kmodel.py` 逐行比对核实。
-> 此 4 处差异在第一次尝试跑通中分两阶段完成：**阶段一** dataset + samples，**阶段二** import + dtype（因 onnx 升级报错后补）。
+> 此 4 处差异按笔记分**两次修改**完成：
+> - **第一次**：改 `to_kmodel.py` 两处 —— ① 把校准图目录参数 `--dataset` 的默认值 `../calibration_data` 改成 `./calib`（对齐本项目自己的 `calib/` 文件夹）；④ 把量化校准用的图片数量 `samples_count` 从 5 改成 100。
+> - **第二次**：因为装的是最新版 onnx、它的 API 变了，官方脚本原来那句取数据类型的写法报错，于是再改两处 —— ② 文件顶部加一行代码 `from onnx.helper import tensor_dtype_to_np_dtype`；③ 把原来用 `onnx.mapping...` 拿数据类型的旧写法，换成新的 `tensor_dtype_to_np_dtype(...)`。
 
 **差异 ① — 新增 import**
 ```diff
